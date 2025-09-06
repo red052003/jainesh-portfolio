@@ -1,20 +1,17 @@
 import React from 'react';
 import { ArrowDown, Mail, MapPin, Globe, Zap, Database, Monitor, ArrowRight } from 'lucide-react';
 import { mockData } from '../mock';
+import AnimatedArchitecture from './AnimatedArchitecture';
 
 const Hero = () => {
   const { personal, about } = mockData;
 
-  const architectureFlow = [
-    { icon: Globe, label: "User", detail: "HTTPS Request" },
-    { icon: Zap, label: "CloudFront", detail: "Global CDN" },
-    { icon: Database, label: "S3 Bucket", detail: "Static Files" },
-    { icon: Monitor, label: "Your Browser", detail: "React App" }
-  ];
-
   return (
-    <section className="min-h-screen flex items-center justify-center pt-20">
-      <div className="container">
+    <section className="min-h-screen flex items-center justify-center pt-20 relative overflow-hidden">
+      {/* Animated Architecture Background */}
+      <AnimatedArchitecture />
+      
+      <div className="container relative z-10">
         <div className="grid-container">
           {/* Name and Title */}
           <div className="text-center space-y-4 mb-12">
@@ -28,62 +25,62 @@ const Hero = () => {
             </div>
           </div>
 
-          {/* Architecture Showcase */}
+          {/* Quick Architecture Summary */}
           <div className="mb-12">
             <div className="label-small text-center mb-6">ARCHITECTURE POWERING THIS SITE</div>
             
-            {/* Desktop Architecture Flow */}
-            <div className="hidden lg:flex items-center justify-center gap-6 max-w-5xl mx-auto mb-8">
-              {architectureFlow.map((step, index) => {
-                const Icon = step.icon;
-                return (
-                  <div key={index} className="flex items-center">
-                    <div className="text-center">
-                      <div className="w-16 h-16 bg-white border-2 border-black flex items-center justify-center mb-2 mx-auto hover-lift transition-all">
-                        <Icon size={24} />
-                      </div>
-                      <div className="label-small mb-1">{step.label}</div>
-                      <div className="text-xs opacity-60">{step.detail}</div>
-                    </div>
-                    {index < architectureFlow.length - 1 && (
-                      <ArrowRight className="mx-4 text-gray-400" size={20} />
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Mobile Architecture Flow */}
-            <div className="lg:hidden grid grid-cols-2 gap-4 max-w-sm mx-auto mb-8">
-              {architectureFlow.map((step, index) => {
-                const Icon = step.icon;
-                return (
-                  <div key={index} className="text-center">
-                    <div className="w-12 h-12 bg-white border border-gray-300 flex items-center justify-center mb-2 mx-auto">
-                      <Icon size={18} />
-                    </div>
-                    <div className="label-small text-xs mb-1">{step.label}</div>
-                    <div className="text-xs opacity-60">{step.detail}</div>
-                  </div>
-                );
-              })}
+            {/* Simplified Architecture Flow for Overlay */}
+            <div className="flex items-center justify-center gap-4 max-w-4xl mx-auto mb-8 bg-white/80 backdrop-blur-sm rounded-none border border-gray-200 p-6">
+              <div className="text-center">
+                <div className="w-12 h-12 bg-orange-100 border border-orange-300 flex items-center justify-center mb-2 mx-auto">
+                  <Globe size={20} className="text-orange-600" />
+                </div>
+                <div className="label-small text-xs">Route 53</div>
+              </div>
+              
+              <ArrowRight className="text-gray-400" size={16} />
+              
+              <div className="text-center">
+                <div className="w-12 h-12 bg-purple-100 border border-purple-300 flex items-center justify-center mb-2 mx-auto">
+                  <Zap size={20} className="text-purple-600" />
+                </div>
+                <div className="label-small text-xs">CloudFront</div>
+              </div>
+              
+              <ArrowRight className="text-gray-400" size={16} />
+              
+              <div className="text-center">
+                <div className="w-12 h-12 bg-blue-100 border border-blue-300 flex items-center justify-center mb-2 mx-auto">
+                  <Database size={20} className="text-blue-600" />
+                </div>
+                <div className="label-small text-xs">S3 Bucket</div>
+              </div>
+              
+              <ArrowRight className="text-gray-400" size={16} />
+              
+              <div className="text-center">
+                <div className="w-12 h-12 bg-green-100 border border-green-300 flex items-center justify-center mb-2 mx-auto">
+                  <Monitor size={20} className="text-green-600" />
+                </div>
+                <div className="label-small text-xs">Your Browser</div>
+              </div>
             </div>
 
             {/* Performance Stats */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
-              <div className="text-center p-4 bg-white border border-gray-200 hover-lift">
+              <div className="text-center p-4 bg-white/90 backdrop-blur-sm border border-gray-200 hover-lift">
                 <div className="text-regular mb-1">&lt; 1.2s</div>
                 <div className="label-small text-xs">LOAD TIME</div>
               </div>
-              <div className="text-center p-4 bg-white border border-gray-200 hover-lift">
+              <div className="text-center p-4 bg-white/90 backdrop-blur-sm border border-gray-200 hover-lift">
                 <div className="text-regular mb-1">200+</div>
                 <div className="label-small text-xs">CDN EDGES</div>
               </div>
-              <div className="text-center p-4 bg-white border border-gray-200 hover-lift">
+              <div className="text-center p-4 bg-white/90 backdrop-blur-sm border border-gray-200 hover-lift">
                 <div className="text-regular mb-1">99.9%</div>
                 <div className="label-small text-xs">UPTIME</div>
               </div>
-              <div className="text-center p-4 bg-white border border-gray-200 hover-lift">
+              <div className="text-center p-4 bg-white/90 backdrop-blur-sm border border-gray-200 hover-lift">
                 <div className="text-regular mb-1">SSL/TLS</div>
                 <div className="label-small text-xs">SECURE</div>
               </div>
@@ -92,11 +89,11 @@ const Hero = () => {
 
           {/* Location and Contact */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6 text-body mb-8">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 bg-white/80 backdrop-blur-sm px-4 py-2 border border-gray-200">
               <MapPin size={16} />
               <span>{personal.location}</span>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 bg-white/80 backdrop-blur-sm px-4 py-2 border border-gray-200">
               <Mail size={16} />
               <a href={`mailto:${personal.email}`} className="hover-opacity">
                 {personal.email}
@@ -105,21 +102,21 @@ const Hero = () => {
           </div>
 
           {/* Description */}
-          <div className="text-body max-w-3xl mx-auto opacity-80 text-center mb-8">
+          <div className="text-body max-w-3xl mx-auto opacity-90 text-center mb-8 bg-white/80 backdrop-blur-sm p-6 border border-gray-200">
             {about.description}
           </div>
 
           {/* Key Expertise Highlights */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto mb-8">
-            <div className="text-center p-4 bg-white/50 border border-gray-200">
+            <div className="text-center p-4 bg-white/90 backdrop-blur-sm border border-gray-200">
               <div className="label-small mb-2">MICROSERVICES</div>
               <div className="text-body text-sm">High-availability .NET Core & Spring Boot systems</div>
             </div>
-            <div className="text-center p-4 bg-white/50 border border-gray-200">
+            <div className="text-center p-4 bg-white/90 backdrop-blur-sm border border-gray-200">
               <div className="label-small mb-2">AWS CLOUD</div>
               <div className="text-body text-sm">EC2, Lambda, S3, CloudFront, Kubernetes</div>
             </div>
-            <div className="text-center p-4 bg-white/50 border border-gray-200">
+            <div className="text-center p-4 bg-white/90 backdrop-blur-sm border border-gray-200">
               <div className="label-small mb-2">PERFORMANCE</div>
               <div className="text-body text-sm">25% cost reduction, 95% efficiency improvement</div>
             </div>
