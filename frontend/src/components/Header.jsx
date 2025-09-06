@@ -9,6 +9,7 @@ const Header = () => {
     { label: 'Experience', href: '#experience' },
     { label: 'Skills', href: '#skills' },
     { label: 'Projects', href: '#projects' },
+    { label: 'Architecture', href: '#architecture' },
     { label: 'Achievements', href: '#achievements' },
     { label: 'Contact', href: '#contact' }
   ];

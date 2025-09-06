@@ -18,6 +18,7 @@ const Footer = () => {
     { label: 'Experience', href: '#experience' },
     { label: 'Skills', href: '#skills' },
     { label: 'Projects', href: '#projects' },
+    { label: 'Architecture', href: '#architecture' },
     { label: 'Achievements', href: '#achievements' },
     { label: 'Contact', href: '#contact' }
   ];
@@ -99,9 +100,9 @@ const Footer = () => {
             <div className="flex flex-col md:flex-row items-center gap-4 text-sm text-gray-400">
               <p>© {currentYear} Jainesh Machhi. All rights reserved.</p>
               <div className="flex items-center gap-4">
-                <span>Built with React & FastAPI</span>
+                <span>Built with React & AWS</span>
                 <span>•</span>
-                <span>Deployed on AWS</span>
+                <span>Deployed on S3 + CloudFront</span>
               </div>
             </div>
 
