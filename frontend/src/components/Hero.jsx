@@ -72,7 +72,7 @@ const Hero = () => {
             {/* Performance Stats */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
               <div className="text-center p-4 bg-white border border-gray-200 hover-lift">
-                <div className="text-regular mb-1">< 1.2s</div>
+                <div className="text-regular mb-1">&lt; 1.2s</div>
                 <div className="label-small text-xs">LOAD TIME</div>
               </div>
               <div className="text-center p-4 bg-white border border-gray-200 hover-lift">
